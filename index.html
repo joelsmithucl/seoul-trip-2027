@@ -487,6 +487,7 @@
     <li>Notify bank / set up tap-to-pay</li>
       <li>Brown Suites cancelled: keep the confirmation and check the refund. Confirm with friends: address, arrival time on Jan 12, route to the airport on Jan 15</li>
       <li>Maybe: decide on the Changdeokgung Secret Garden, and if yes book it for Sat Jan 2 on <b>Dec 27</b> (only bookable 6 days ahead). Same day as the palaces; see the Royal Palace Pass card</li>
+      <li class="done">Registered for flight delay assistance on both flights (VS5502 out, VS209 return) ✔</li>
   </ul>
 
   <h2><span class="em">💶</span> Rough mid-range budget (per couple, 14 days)</h2>
@@ -660,7 +661,9 @@
     var items = document.querySelectorAll('#' + listId + ' li');
     items.forEach(function(li, i){
       var key = prefix + i;
-      if(localStorage.getItem(key) === '1') li.classList.add('done');
+      var saved = localStorage.getItem(key);
+      if(saved === '1') li.classList.add('done');
+      else if(saved === '0') li.classList.remove('done');
       li.addEventListener('click', function(){
         li.classList.toggle('done');
         localStorage.setItem(key, li.classList.contains('done') ? '1' : '0');
